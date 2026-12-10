@@ -3,6 +3,15 @@ name: danus-helper
 description: Install Danus at its supported upstream commit, apply and inspect the bundled OpenCode adaptation, remember its user-level installation path, diagnose or recover the deployment, and run Danus mathematics research, scheduled monitoring, human summaries, and paper writing in OpenCode Desktop. Use when the user asks to install, configure, locate, repair, recover, or use Danus with OpenCode, asks Danus to research a mathematics problem, requests a progress report or paper from a Danus project, or mentions Danus workers or scheduled checks. 用于安装和定位 Danus、应用 OpenCode 适配、检查与恢复部署，以及在 OpenCode Desktop 中运行数学研究、定时检查、进展总结和论文生成流程。
 ---
 
+
+## Skill Version Check
+
+Before using this Skill for a research task, resolve this SKILL.md to its actual source file (follow installation symlinks). The shared checker is `../../scripts/check_skill_version.py` relative to this file's directory. Run it with Python 3.10+ and Git; use one absolute task-record directory outside the installed repository for the entire research task:
+
+    python "<absolute checker path>" --skill "<absolute SKILL.md path>" --task-dir "<absolute task record directory>"
+
+If `pinned=true`, use that version and keep it unchanged; repeat this check when reloading the Skill. For `update_available`, `different_version`, `local_ahead`, `stale`, or `locally_modified`, briefly show the upstream status and available change summary, then ask whether to keep the current version or update. Never overwrite local modifications or automatically update. After the user chooses the version, rerun with `--pin` and the same task directory. An approved update must be checked again from the updated checkout before pinning. For `unknown`, report the reason; if a local Git snapshot is available and the user chooses to proceed, pin it without claiming it is current. If the checker or Git checkout is unavailable, report that version verification is unavailable. On `task_version_changed`, stop using the changed Skill for the current task. Never delete or replace an existing task record to bypass this check.
+
 # Danus Helper for OpenCode
 
 Use this skill as the global OpenCode entry point for Danus. Resolve the saved

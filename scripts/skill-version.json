@@ -1,0 +1,25 @@
+{
+  "repository": "VeryMath/AI4Math-Auto-Research",
+  "ref": "main",
+  "skills": {
+    "SKILL.md": ".",
+    "skills/agent-laboratory-workflow/SKILL.md": "skills/agent-laboratory-workflow",
+    "skills/archon-helper/SKILL.md": "skills/archon-helper",
+    "skills/danus-helper-dsh/SKILL.md": "skills/danus-helper-dsh",
+    "skills/danus-helper/SKILL.md": "skills/danus-helper",
+    "skills/discover-math-problems/SKILL.md": "skills/discover-math-problems",
+    "skills/graph-theory-researcher/SKILL.md": "skills/graph-theory-researcher",
+    "skills/open-problem-research-pipeline/SKILL.md": "skills/open-problem-research-pipeline",
+    "skills/open-problem-research-pipeline/skills/literature-analysis/SKILL.md": "skills/open-problem-research-pipeline",
+    "skills/open-problem-research-pipeline/skills/literature-proof-framework/SKILL.md": "skills/open-problem-research-pipeline",
+    "skills/open-problem-research-pipeline/skills/literature-search/SKILL.md": "skills/open-problem-research-pipeline",
+    "skills/open-problem-research-pipeline/skills/qskill/SKILL.md": "skills/open-problem-research-pipeline",
+    "skills/proof-blueprint-review/SKILL.md": "skills/proof-blueprint-review",
+    "skills/rethlas-helper/SKILL.md": "skills/rethlas-helper"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}
