@@ -3,6 +3,8 @@
   "ref": "main",
   "skills": {
     "SKILL.md": ".",
+    "skills/experiment-design/SKILL.md": "skills/experiment-design",
+    "skills/research-evaluation/SKILL.md": "skills/research-evaluation",
     "skills/agent-laboratory-workflow/SKILL.md": "skills/agent-laboratory-workflow",
     "skills/archon-helper/SKILL.md": "skills/archon-helper",
     "skills/danus-helper-dsh/SKILL.md": "skills/danus-helper-dsh",

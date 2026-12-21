@@ -22,6 +22,9 @@ scripts, and references.
 
 ## Packages
 
+- [experiment-design](skills/experiment-design/SKILL.md) for matched controls, ablations and uncertainty.
+- [research-evaluation](skills/research-evaluation/SKILL.md) for an independent verdict on a finished claim and its evidence.
+
 - `skills/agent-laboratory-workflow/`: deploy, configure, validate, and launch
   bounded Agent Laboratory auto-research runs.
 - `skills/discover-math-problems/`: convert fuzzy mathematical background into
