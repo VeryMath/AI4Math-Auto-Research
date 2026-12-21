@@ -12,7 +12,7 @@ qskill: Vizing猜想
 2. skill1：搜索 arXiv/Wikipedia，输出文献调研报告
 3. skill2：读取 skill1 输出，提取方法分类（层投影分析、SOS/SDP等）
 4. skill3：构建 4 个证明框架（加权投影优化、结构稀疏SOS、分类证明、概率平均投影）
-5. 输出 PDF：`outputs/qs_reports/VizingConjecture_完整分析报告_2026-07-10.pdf`
+5. 保存 `outputs/qs_reports/VizingConjecture_完整分析报告_2026-07-10.json` 和同名 Markdown，再生成 PDF。
 
 ## MWE 2：单个模糊问题
 
@@ -36,4 +36,5 @@ qskill: 两个问题。问题1：P vs NP。问题2：Hadamard矩阵猜想
 执行流程：
 - 问题1：独立执行 skill1→skill2→skill3，输出到 `PvsNP_完整分析报告_<date>.pdf`
 - 问题2：独立执行 skill1→skill2→skill3，输出到 `HadamardMatrix_完整分析报告_<date>.pdf`
-- 同时保存一份综合报告 `MultiProblem_完整分析报告_<date>.pdf`
+- 保存 `MultiProblem_完整分析报告_<date>.json` 和同名 Markdown，再生成 PDF。
+- 读回汇总文件，核对 `report_type` 为 `multi`，`problems[0].slug` 为 `PvsNP`，`problems[1].slug` 为 `HadamardMatrix`。逐题比较三个结果对象和对应的中间文件。

@@ -62,15 +62,17 @@ the user asks for the complete pipeline.
 
 ## Outputs
 
-The default package-relative output layout is:
+Use these directories relative to the package root.
 
-```text
-outputs/
-├── outputs/literature_reports/
-├── outputs/literature_analysis_reports/
-├── outputs/literature_proof_reports/
-└── outputs/qs_reports/
-```
+| Directory | Contents |
+| --- | --- |
+| `outputs/literature_reports/` | Literature review for each problem |
+| `outputs/literature_analysis_reports/` | Method analysis for each problem |
+| `outputs/literature_proof_reports/` | Proof frameworks for each problem |
+| `outputs/qs_reports/` | Markdown, [JSON](skills/qskill/template.json) and optional PDF |
+
+Read the combined JSON by `problems[i].slug` and use the literature, methods
+and proof frameworks stored together in the same array entry.
 
 Never overwrite an existing report. Add a version suffix and keep generated
 outputs out of git.

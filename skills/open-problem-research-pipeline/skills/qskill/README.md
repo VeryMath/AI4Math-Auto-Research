@@ -7,7 +7,7 @@
 2. **skill2** (literature-analysis)：方法分析
 3. **skill3** (literature-proof-framework)：证明框架构建
 
-输出三合一 PDF 报告。
+输出 Markdown 和逐题 JSON，并在编译成功后提供 PDF。
 
 ## 使用方式
 
@@ -24,6 +24,7 @@ qskill: 两个问题：1. 黎曼猜想 2. 孪生素数猜想
 | 文件 | 说明 |
 |------|------|
 | `<slug>_完整分析报告_<date>.md` | Markdown 源文件 |
+| `<slug>_完整分析报告_<date>.json` | 逐题汇总数据，多题文件使用 `MultiProblem` 作为文件名前缀 |
 | `<slug>_完整分析报告_<date>.pdf` | PDF 文档 |
 
 ## 中间产物
@@ -38,7 +39,8 @@ qskill: 两个问题：1. 黎曼猜想 2. 孪生素数猜想
 
 ## 嵌入更大的Skill
 
-读取 `outputs/qs_reports/<slug>_完整分析报告_<date>.json` 中三个字段：
-- `problems[0].literature_review` — skill1 结果
-- `problems[0].method_analysis` — skill2 结果
-- `problems[0].proof_frameworks` — skill3 结果
+读取本次生成的 JSON，按 `problems[i].slug` 选择题目，再读取对应字段。
+
+- `problems[i].literature_review` 包含文献调研。
+- `problems[i].method_analysis` 包含方法分析。
+- `problems[i].proof_frameworks` 包含证明框架。

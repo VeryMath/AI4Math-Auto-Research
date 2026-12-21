@@ -21,7 +21,7 @@ If `pinned=true`, use that version and keep it unchanged; repeat this check when
 2. **literature-analysis**（skill2）— 方法分析：提取各文献的方法、技术、思想
 3. **literature-proof-framework**（skill3）— 证明框架构建：基于现有方法构建多个可行的证明方案
 
-最终输出一个**完整的三合一报告**（PDF），包含上述所有子skill的输出，并保存到 `outputs/qs_reports/` 下。
+将 Markdown 报告和逐题 JSON 一并保存到 `outputs/qs_reports/`。需要 PDF 时再编译报告。
 
 ## 状态边界
 
@@ -123,9 +123,16 @@ If `pinned=true`, use that version and keep it unchanged; repeat this check when
   [章节1-3同上]
 ```
 
-### Phase 5：输出 PDF 并保存
+### Phase 5 保存报告和逐题数据
 
-1. 先将 Markdown 报告保存到 `outputs/qs_reports/`，再运行 `python3 <package-root>/skills/qskill/md2pdf.py <md文件路径> outputs/qs_reports` 生成 PDF。
+按照 [template.json](template.json) 的 `output_schema` 生成汇总 JSON，与 Markdown 使用同一文件名主体。
+单题使用题目缩写，多题使用 `MultiProblem`。如有重名，三种文件使用同一个版本后缀。
+按输入顺序为每道题创建一个 `problems[i]`，记录唯一的 `slug`、原始输入和确认后的题目。
+将该题的三份 JSON 分别写入 `literature_review`、`method_analysis`、`proof_frameworks`。
+逐题核对来源和题目，缺少材料或缩写重复时停止汇总并说明原因。
+先保存 Markdown 和 JSON，PDF 生成成功后才填写 `report_pdf_path`。
+
+1. 若需要 PDF，在包根目录运行 `python3 skills/qskill/md2pdf.py <md文件路径> outputs/qs_reports`。
 2. 该脚本需要系统安装 Pandoc 和 XeLaTeX，并使用 `--pdf-engine=xelatex` 编译。
 3. 需要指定中文字体时，设置 `AI4MATH_CJK_FONT`，或在命令末尾添加 `--cjk-font "<已安装的中文字体名称>"`。
 4. 缺少 Pandoc、XeLaTeX，或 PDF 生成失败时，保留 Markdown 源文件，并报告命令的非零退出状态与错误信息。
@@ -146,6 +153,7 @@ MultiProblem_完整分析报告_<YYYY-MM-DD>.pdf                   （多问题�
 | 文件 | 用途 |
 |------|------|
 | `outputs/qs_reports/<slug>_完整分析报告_<YYYY-MM-DD>.md` | Markdown 源文件（可嵌入其他skill） |
+| `outputs/qs_reports/<slug>_完整分析报告_<YYYY-MM-DD>.json` | 按输入顺序保存各题的文献、方法和证明框架 |
 | `outputs/qs_reports/<slug>_完整分析报告_<YYYY-MM-DD>.pdf` | PDF 文档（直接阅读） |
 | `outputs/literature_reports/<slug>_文献调研报告_<YYYY-MM-DD>.json` | skill1 中间产物 |
 | `outputs/literature_analysis_reports/<slug>_方法分析报告_<YYYY-MM-DD>.json` | skill2 中间产物 |
@@ -169,7 +177,7 @@ MultiProblem_完整分析报告_<YYYY-MM-DD>.pdf                   （多问题�
    输出：outputs/qs_reports/<slug>_完整分析报告_<date>.json（含三阶段的全部数据）
    ```
 
-2. 读取 `outputs/qs_reports/*.json` 中的 `literature_review`、`method_analysis`、`proof_frameworks` 三字段分别获取各阶段结果。
+2. 读取本次生成的汇总 JSON，遍历 `problems`，根据 `problems[i].slug` 定位题目。分别读取 `problems[i].literature_review`、`problems[i].method_analysis` 和 `problems[i].proof_frameworks`。单题同样使用数组。
 
 ## MWE
 
@@ -183,4 +191,4 @@ qskill: Vizing猜想
 2. skill1：搜索文献 → 保存到 `outputs/literature_reports/VizingConjecture_文献调研报告_2026-07-10.json`
 3. skill2：方法分析 → 保存到 `outputs/literature_analysis_reports/VizingConjecture_方法分析报告_2026-07-10.json`
 4. skill3：构建框架 → 保存到 `outputs/literature_proof_reports/VizingConjecture_证明框架报告_2026-07-10.json`
-5. 组装报告 → 保存到 `outputs/qs_reports/VizingConjecture_完整分析报告_2026-07-10.pdf`
+5. 在 `outputs/qs_reports/` 保存 `VizingConjecture_完整分析报告_2026-07-10.json` 和同名 Markdown，再生成 PDF。
