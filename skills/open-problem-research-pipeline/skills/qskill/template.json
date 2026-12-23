@@ -2,21 +2,27 @@
   "skill": "qskill",
   "version": "1.0",
   "trigger_prefix": "qskill:",
-  "description": "最终的组合大skill。对用户输入的数学公开问题，依次调用 literature-search → literature-analysis → literature-proof-framework，输出三合一完整分析报告（PDF）。",
+  "description": "将各题的文献调研、方法分析和证明框架保存为 Markdown 与 JSON，可按需生成 PDF。",
   "input_schema": {
     "type": "string",
     "description": "一个或多个数学公开问题的描述。多问题需明确说明。"
   },
   "output_schema": {
     "type": "object",
+    "required": ["report_type", "problems", "report_md_path"],
+    "if": {"properties": {"report_type": {"const": "single"}}},
+    "then": {"properties": {"problems": {"maxItems": 1}}},
+    "else": {"properties": {"problems": {"minItems": 2}}},
     "properties": {
       "report_type": {"type": "string", "enum": ["single", "multi"]},
       "problems": {
         "type": "array",
+        "minItems": 1,
         "items": {
           "type": "object",
+          "required": ["slug", "original_input", "exact_problem", "literature_review", "method_analysis", "proof_frameworks"],
           "properties": {
-            "slug": {"type": "string"},
+            "slug": {"type": "string", "minLength": 1},
             "original_input": {"type": "string"},
             "exact_problem": {"type": "string"},
             "literature_review": {"type": "object"},
@@ -33,6 +39,7 @@
   "report_format": {
     "primary_path": "outputs/qs_reports/",
     "markdown_template": "<slug>_完整分析报告_<date>.md",
+    "json_template": "<slug>_完整分析报告_<date>.json",
     "pdf_template": "<slug>_完整分析报告_<date>.pdf",
     "auto_save": "required",
     "dedup": "append _v2, _v3 suffix on collision"
