@@ -7,7 +7,7 @@
 [English](README.md) · [贡献者](CONTRIBUTORS.md) · [技能包](#技能包) · [安装](#安装) · [快速开始](#快速开始) · [参考资料](#相关公开参考资料) · [安全边界](#安全边界)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-9-2ea44f)
+![skills](https://img.shields.io/badge/skills-11-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -18,6 +18,7 @@
 </p>
 
 ## 更新记录
+- **2026-12-21** — 新增独立研究评审和配对实验设计。
 
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
@@ -31,6 +32,8 @@
 
 | 包 | 适用任务 | 入口 |
 | --- | --- | --- |
+| [research-evaluation](skills/research-evaluation/) | 用原始证据复核研究结论 | [Lasso 复核](skills/research-evaluation/README.zh-CN.md) |
+| [experiment-design](skills/experiment-design/) | 设计对照并比较配对结果 | [六组算例](skills/experiment-design/README.zh-CN.md) |
 | [`agent-laboratory-workflow`](skills/agent-laboratory-workflow/) | 部署、验证并启动有边界的 Agent Laboratory 自动研究运行。 | [`README`](skills/agent-laboratory-workflow/README.md) · [`SKILL`](skills/agent-laboratory-workflow/SKILL.md) |
 | [`discover-math-problems`](skills/discover-math-problems/) | 把模糊背景转为候选问题、猜想格、证据台账和后续工作单，包含极值图论问题变体。 | [`README`](skills/discover-math-problems/README.md) · [`SKILL`](skills/discover-math-problems/SKILL.md) |
 | [`proof-blueprint-review`](skills/proof-blueprint-review/) | 生成证明蓝图、执行 verifier-style review、记录修复提示并给出严格证明状态。 | [`README`](skills/proof-blueprint-review/README.md) · [`SKILL`](skills/proof-blueprint-review/SKILL.md) |
@@ -51,6 +54,8 @@
 仓库：https://github.com/VeryMath/AI4Math-Auto-Research.git
 分支：main
 Skill 路径：
+- skills/research-evaluation
+- skills/experiment-design
 - skills/agent-laboratory-workflow
 - skills/discover-math-problems
 - skills/proof-blueprint-review
@@ -76,6 +81,8 @@ Codex 风格本地 discovery 的手工 fallback：
 git clone https://github.com/VeryMath/AI4Math-Auto-Research.git
 cd AI4Math-Auto-Research
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/research-evaluation" ~/.codex/skills/research-evaluation
+ln -s "$PWD/skills/experiment-design" ~/.codex/skills/experiment-design
 ln -s "$PWD/skills/agent-laboratory-workflow" ~/.codex/skills/agent-laboratory-workflow
 ln -s "$PWD/skills/discover-math-problems" ~/.codex/skills/discover-math-problems
 ln -s "$PWD/skills/proof-blueprint-review" ~/.codex/skills/proof-blueprint-review
@@ -165,23 +172,7 @@ skills/open-problem-research-pipeline/SKILL.md
 
 ## 仓库结构
 
-```text
-AI4Math-Auto-Research/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-├── archives/
-└── skills/
-    ├── agent-laboratory-workflow/
-    ├── discover-math-problems/
-    ├── proof-blueprint-review/
-    ├── rethlas-helper/
-    ├── archon-helper/
-    ├── danus-helper/
-    ├── danus-helper-dsh/
-    ├── graph-theory-researcher/
-    └── open-problem-research-pipeline/
-```
+[仓库入口](SKILL.md)按任务选择[技能包](skills/)。链接入口时保留完整仓库，在[版本清单](scripts/skill-version.json)中查看源文件和共享依赖。
 
 技能包自己的长示例、提示词、脚本、references 和 benchmark notes 应放在所属技能包内。
 

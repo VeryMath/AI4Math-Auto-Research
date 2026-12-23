@@ -8,7 +8,7 @@ orchestration, and proof-blueprint review.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [References](#related-public-references) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-9-2ea44f)
+![skills](https://img.shields.io/badge/skills-11-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -19,6 +19,7 @@ orchestration, and proof-blueprint review.
 </p>
 
 ## Changelog
+- **2026-12-21** — Add independent claim review and paired experimental design.
 
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
@@ -35,6 +36,8 @@ the task and follow its package-local instructions.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
+| [research-evaluation](skills/research-evaluation/) | Check a completed claim against raw evidence | [Lasso audit](skills/research-evaluation/README.md) |
+| [experiment-design](skills/experiment-design/) | Specify controls and compare paired outcomes | [Six cases](skills/experiment-design/README.md) |
 | [`agent-laboratory-workflow`](skills/agent-laboratory-workflow/) | Deploy, validate, and launch bounded Agent Laboratory auto-research runs. | [`README`](skills/agent-laboratory-workflow/README.md) · [`SKILL`](skills/agent-laboratory-workflow/SKILL.md) |
 | [`discover-math-problems`](skills/discover-math-problems/) | Convert fuzzy background into ranked problems, conjecture lattices, evidence ledgers, and work orders, including extremal graph variants. | [`README`](skills/discover-math-problems/README.md) · [`SKILL`](skills/discover-math-problems/SKILL.md) |
 | [`proof-blueprint-review`](skills/proof-blueprint-review/) | Build proof blueprints, run verifier-style reviews, record repair hints, and issue strict proof-status reports. | [`README`](skills/proof-blueprint-review/README.md) · [`SKILL`](skills/proof-blueprint-review/SKILL.md) |
@@ -55,6 +58,8 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Auto-Research.git
 Branch: main
 Skill paths:
+- skills/research-evaluation
+- skills/experiment-design
 - skills/agent-laboratory-workflow
 - skills/discover-math-problems
 - skills/proof-blueprint-review
@@ -80,6 +85,8 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Auto-Research.git
 cd AI4Math-Auto-Research
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/research-evaluation" ~/.codex/skills/research-evaluation
+ln -s "$PWD/skills/experiment-design" ~/.codex/skills/experiment-design
 ln -s "$PWD/skills/agent-laboratory-workflow" ~/.codex/skills/agent-laboratory-workflow
 ln -s "$PWD/skills/discover-math-problems" ~/.codex/skills/discover-math-problems
 ln -s "$PWD/skills/proof-blueprint-review" ~/.codex/skills/proof-blueprint-review
@@ -174,23 +181,7 @@ contributor record and license.
 
 ## Repository Layout
 
-```text
-AI4Math-Auto-Research/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-├── archives/
-└── skills/
-    ├── agent-laboratory-workflow/
-    ├── discover-math-problems/
-    ├── proof-blueprint-review/
-    ├── rethlas-helper/
-    ├── archon-helper/
-    ├── danus-helper/
-    ├── danus-helper-dsh/
-    ├── graph-theory-researcher/
-    └── open-problem-research-pipeline/
-```
+The [router](SKILL.md) selects a package under [skills](skills/). Keep the full checkout when linking an entrypoint. The [version manifest](scripts/skill-version.json) lists source paths and shared dependencies.
 
 Keep package-owned examples, prompts, scripts, references, and benchmark notes
 inside the package that owns them.
