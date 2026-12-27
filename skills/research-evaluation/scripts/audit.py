@@ -1,6 +1,7 @@
 import argparse
 import csv
 from decimal import Decimal
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -50,9 +51,37 @@ def audit(path, tolerance):
                 rows=decisions)
 
 
+def ledger(path, tolerance):
+    before = sha256(path.read_bytes()).hexdigest()
+    report = audit(path, tolerance)
+    if sha256(path.read_bytes()).hexdigest() != before:
+        raise ValueError("Input changed during the audit")
+    program = sha256(Path(__file__).read_bytes()).hexdigest()
+    assumptions = (f"Successful runs in this table, both residuals strictly below thresholds, "
+                   f"objective difference from trial {report['baseline']} at most {tolerance}.")
+    result = f"{report['accepted']} of {report['total']} rows pass."
+    if report["best"]:
+        best = report["best"]
+        result += f" Trial {best['trial']} ranks first with {best['iterations']} iterations."
+    revision = sha256(json.dumps([before, program, assumptions]).encode()).hexdigest()
+    source = dict(path=path.name, sha256=before, kind="computation", verification="tested",
+                  locator="All rows, indexed by trial", scope="CSV arithmetic only")
+    return {"schema": "verymath-evidence-v1", "revision": revision, "program_sha256": program,
+            "claims": [
+                dict(id="lasso-candidates", statement=result, assumptions=assumptions,
+                     judgment="supported", evidence=[source],
+                     limits="Ranking in the supplied table. No solver rerun or global optimality check."),
+                dict(id="lasso-speed", statement="Tuning gives a typical runtime improvement.",
+                     assumptions=assumptions, judgment="open", evidence=[source],
+                     limits="One elapsed time per configuration cannot identify a typical speedup."),
+            ]}
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("csv", type=Path)
     cli.add_argument("--tolerance", type=number, required=True)
+    cli.add_argument("--ledger", action="store_true")
     args = cli.parse_args()
-    print(json.dumps(audit(args.csv, args.tolerance), indent=2))
+    run = ledger if args.ledger else audit
+    print(json.dumps(run(args.csv, args.tolerance), indent=2))

@@ -54,6 +54,10 @@ configuration, reload/restart checks, and verification.
 
 ## Quick Start
 
+Follow [the decision record](references/decision-record.md) to move from an edge-count
+conjecture through two counterexamples to a precise question about complete bipartite graphs.
+Keep the original statement, changed hypothesis, smallest test and stopping rule for each variant.
+
 ```text
 Use $discover-math-problems.
 

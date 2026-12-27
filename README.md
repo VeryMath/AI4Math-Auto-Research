@@ -19,6 +19,7 @@ orchestration, and proof-blueprint review.
 </p>
 
 ## Changelog
+- **2026-12-27** — Add bilingual task discovery, individual preview versions, dependency-aware change reports and offline checks. See the [task catalog](scripts/skill-catalog.json) and [method versions](scripts/skill-version.json).
 - **2026-12-21** — Add independent claim review and paired experimental design.
 
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
@@ -218,6 +219,18 @@ should be small, source-attributed, and safe to redistribute.
 
 
 ## Skill Version Check Protocol
+
+Run `python3 scripts/check_skill_version.py --batch --offline` for a local inventory. Omit
+`--offline` to compare with the configured upstream once per repository. To compare two
+commits locally, use `python3 scripts/check_skill_version.py --report --base HEAD^1`.
+Catalog changes alone keep the selected method. Verify protocol, method and dependency
+changes separately. The [project version tool](https://github.com/VeryMath/AI4Math-MathTool)
+supports isolated trials, exact project selections and task-specific restoration. Preview
+entries require explicit selection. Each check lists its command. The trial record stores execution evidence.
+
+For Co-Math, run `co-math skill-source add --repo /path/to/this/checkout` in the research
+project and then `co-math suggest-skills --query "your research question"`. Direct use of a
+package remains independent of Co-Math.
 
 Codex, OpenCode, and other coding agents follow the version-check instructions in `SKILL.md` and run the shared checker on first use of a Skill in each research task. No Skillshare installation, agent plugin, or native hook configuration is required. This instruction-based protocol does not guarantee host-enforced invocation; report a version check only when the checker returns a result.
 

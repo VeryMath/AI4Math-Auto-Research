@@ -1,6 +1,20 @@
 {
   "repository": "VeryMath/AI4Math-Auto-Research",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "skills/experiment-design":{"id":"experiment-design","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register paired experimental design.","checks":["python skills/experiment-design/scripts/paired.py skills/experiment-design/examples/boyd.csv"]},
+    "skills/research-evaluation":{"id":"research-evaluation","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Export claim and evidence records for writing.","checks":["python -m unittest discover -s tests -p test_research_examples.py"]},
+    "skills/agent-laboratory-workflow":{"id":"agent-laboratory-workflow","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register setup, budget and recovery guidance.","checks":[]},
+    "skills/archon-helper":{"id":"archon-helper","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register the Archon adapter.","checks":[]},
+    "skills/danus-helper":{"id":"danus-helper","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register Danus for OpenCode.","checks":[]},
+    "skills/danus-helper-dsh":{"id":"danus-helper-dsh","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register Danus for DeepSeek Harness.","checks":[]},
+    "skills/discover-math-problems":{"id":"discover-math-problems","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Compare variants and stop or reformulate when a known result applies.","checks":["python -m unittest discover -s tests -p test_course_skills.py -k discovery"]},
+    "skills/graph-theory-researcher":{"id":"graph-theory-researcher","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register graph theory workflows.","checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+    "skills/open-problem-research-pipeline":{"id":"open-problem-research-pipeline","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Track four internal modules as one release.","checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+    "skills/proof-blueprint-review":{"id":"proof-blueprint-review","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Compare proof strategies and hand off an unresolved lemma.","checks":["python -m unittest discover -s tests -p test_research_examples.py -k test_g3"]},
+    "skills/rethlas-helper":{"id":"rethlas-helper","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register the Rethlas adapter.","checks":[]}
+  },
   "skills": {
     "SKILL.md": ".",
     "skills/experiment-design/SKILL.md": "skills/experiment-design",
