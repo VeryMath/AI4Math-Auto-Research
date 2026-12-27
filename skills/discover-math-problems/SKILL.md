@@ -66,6 +66,11 @@ Do not set up external provers from this discovery workflow.
 
 ## Artifact Contract
 
+For each candidate include a [decision record](references/decision-record.md) in the existing
+problem menu. Keep the original question when a test fails. Give each modified statement its own
+identifier, smallest decisive test and continuation rule. Recheck known results before investing
+in a new proof.
+
 Write durable artifacts whenever the task is more than a quick conversation:
 
 - `background_map.md` and `background_map.json`

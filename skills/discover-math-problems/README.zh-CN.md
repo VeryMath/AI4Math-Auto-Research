@@ -34,6 +34,8 @@ Agent 应产出 ranked problem menu、conjecture lattice、evidence ledger、cou
 
 ## 快速开始
 
+[改题与检验记录](references/decision-record.md)从边数条件出发，保留两个反例，再提出完全二部图的可证命题。每次记录原题、改变的前提、最小检验和停止条件。
+
 ```text
 Use $discover-math-problems.
 

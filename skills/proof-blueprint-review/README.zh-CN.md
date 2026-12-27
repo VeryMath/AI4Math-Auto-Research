@@ -31,6 +31,8 @@ Agent 应产出 `problem_intake.md`、`proof_blueprint.md`、verifier-style revi
 
 ## 快速开始
 
+[证明探索与交接](references/proof-routes.md)说明归纳、对偶、紧性、构造和不变量各自需要核对的前提。在当前目录运行 `python3 scripts/bipartite.py --bound 4`。K₂,₃ 没有 Hamilton 圈，K₃,₃ 有六个不同的无向 Hamilton 圈。有限枚举与完整证明分别记录。
+
 ```text
 Use $proof-blueprint-review.
 

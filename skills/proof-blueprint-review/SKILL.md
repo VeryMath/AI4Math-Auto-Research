@@ -51,6 +51,11 @@ Use this visible loop:
 
 ## Role Separation
 
+Before drafting, add the [route record](references/proof-routes.md) to the generation trace.
+Track the first missing implication, a transferable lemma and the reason for changing routes.
+If a premise fails, return its exact witness to discovery. Pass a complete candidate and its
+quantifiers to an independent reviewer. Keep failed routes available.
+
 Keep generation and verification roles separate in artifacts:
 
 - Generation role: explores proof routes, decomposes goals, records dependencies,

@@ -50,6 +50,11 @@ configuration, reload/restart checks, and verification.
 
 ## Quick Start
 
+Use [the proof routes](references/proof-routes.md) to compare induction, duality,
+compactness, constructions and invariants. From this directory run
+`python3 scripts/bipartite.py --bound 4`. For K₂,₃ expect zero spanning cycles and
+for K₃,₃ expect six undirected spanning cycles. The parameter sweep is a finite check.
+
 ```text
 Use $proof-blueprint-review.
 
